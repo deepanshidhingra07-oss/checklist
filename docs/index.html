@@ -32,7 +32,39 @@
             </div>
         </header>
 
-        <section class="stats">
+        
+<div class="dashboard-layout">
+
+    <!-- LEFT: WEEKLY TRACKER -->
+    <section class="tracker-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Weekly Tracker</h2>
+                <p>One checkbox at a time.</p>
+            </div>
+
+            <button id="addGoalBtn" class="add-button">
+                + Add Goal
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table id="trackerTable">
+                <thead>
+                    <tr id="tableHeader">
+                        <th class="date-column">DATE</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- RIGHT: JOURNAL AND STATS -->
+    <aside class="dashboard-sidebar">
+    <section class="stats">
 
             <div class="stat-card">
                 <p>Current Streak</p>
@@ -50,64 +82,38 @@
             </div>
 
         </section>
-<section class="journal-section">
-    <div class="journal-heading">
-        <h2>✨ Daily Journal</h2>
-        <p>One good thing that happened today.</p>
-    </div>
-
-    <div class="journal-date">
-        <input type="date" id="journalDate">
-    </div>
-
-    <textarea
-        id="journalEntry"
-        placeholder="Write one good thing that happened today..."
-        rows="5"
-    ></textarea>
-
-    <button id="saveJournalBtn" class="add-button">
-        Save Journal
-    </button>
-
-    <p id="journalStatus"></p>
-    <button id="historyBtn" class="add-button">
-    📖 View Journal History
-</button>
-
-<div id="journalHistory" style="display: none;"></div>
-</section>
-        <section class="tracker-section">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Weekly Tracker</h2>
-                    <p>One checkbox at a time.</p>
-                </div>
-
-                <button id="addGoalBtn" class="add-button">
-                    + Add Goal
-                </button>
+        <section class="journal-section">
+            <div class="journal-heading">
+                <h2>✨ Daily Journal</h2>
+                <p>One good thing that happened today.</p>
             </div>
 
-            <div class="table-container">
-
-                <table id="trackerTable">
-
-                    <thead>
-                        <tr id="tableHeader">
-                            <th class="date-column">DATE</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="tableBody">
-                    </tbody>
-
-                </table>
-
+            <div class="journal-date">
+                <input type="date" id="journalDate">
             </div>
 
+            <textarea
+                id="journalEntry"
+                placeholder="Write one good thing that happened today..."
+                rows="5"
+            ></textarea>
+
+            <button id="saveJournalBtn" class="add-button">
+                Save Journal
+            </button>
+
+            <p id="journalStatus"></p>
+
+            <button id="historyBtn" class="add-button">
+                📖 View Journal History
+            </button>
+
+            <div id="journalHistory" style="display: none;"></div>
         </section>
+
+    </aside>
+
+</div>
 
         <footer>
             <p>Consistency beats perfection.</p>

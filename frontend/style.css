@@ -360,3 +360,122 @@ body.dark-mode .week-navigation button {
     color: white;
     border-color: #484d60;
 }
+
+/* ===== CHECKMATE: LAVENDER HAZE THEME ===== */
+
+body:not(.dark-mode) {
+    background: #F7F3FF;
+    color: #392D4D;
+}
+
+body:not(.dark-mode) .stat-card,
+body:not(.dark-mode) .tracker-section,
+body:not(.dark-mode) .journal-section {
+    background: #FFFFFF;
+    border-color: #E8DDF8;
+}
+
+body:not(.dark-mode) th {
+    background: #EDE5FA;
+    color: #654A91;
+}
+
+body:not(.dark-mode) .date-column {
+    background: #F1EAFC;
+}
+
+body:not(.dark-mode) .add-button {
+    background: #7656A8;
+    color: #FFFFFF;
+    border-color: #7656A8;
+}
+
+body:not(.dark-mode) .add-button:hover {
+    background: #65458F;
+}
+
+body:not(.dark-mode) .theme-toggle,
+body:not(.dark-mode) .week-navigation button {
+    background: #EDE5FA;
+    color: #654A91;
+    border-color: #DCCCF2;
+}
+
+body:not(.dark-mode) input[type="checkbox"] {
+    accent-color: #7656A8;
+}
+
+body.dark-mode {
+    background: #211B2B;
+    color: #F4ECFF;
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .tracker-section,
+body.dark-mode .journal-section {
+    background: #30263D;
+    border-color: #57436F;
+}
+
+body.dark-mode th {
+    background: #443353;
+    color: #E8D9FF;
+}
+
+body.dark-mode .date-column {
+    background: #392D49;
+}
+
+body.dark-mode .add-button {
+    background: #9575C4;
+    color: #FFFFFF;
+    border-color: #9575C4;
+}
+
+body.dark-mode input[type="checkbox"] {
+    accent-color: #A98BD8;
+}
+
+/* NEW DASHBOARD LAYOUT */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.dashboard-layout .tracker-section {
+    margin: 0;
+    min-width: 0;
+}
+
+.dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.dashboard-sidebar .journal-section {
+    margin: 0;
+}
+
+.dashboard-sidebar .stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 0;
+}
+
+.dashboard-sidebar .stat-card {
+    margin: 0;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 900px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+}

@@ -7,12 +7,7 @@ const savedData = JSON.parse(
     localStorage.getItem(STORAGE_KEY) || "null"
 );
 
-let goals = (savedData?.goals ?? [
-    { id: 1, name: "LEETCODE" },
-    { id: 2, name: "UPSC" },
-    { id: 3, name: "EXERCISE" },
-    { id: 4, name: "READING" }
-]).map(goal => ({
+let goals = (savedData?.goals ?? []).map(goal => ({
     ...goal,
     days: goal.days ?? [0, 1, 2, 3, 4, 5, 6]
 }));
@@ -517,101 +512,6 @@ function updateStreaks() {
             }
 
             startDate.setDate(startDate.getDate() + 1);
-        }
-    }
-
-    document.getElementById("currentStreak")
-        .textContent = `🔥 ${current} Days`;
-
-    document.getElementById("longestStreak")
-        .textContent = `🏆 ${longest} Days`;
-}
-
-
-// STREAK CALCULATOR - SCHEDULE AWARE
-
-function updateStreaks() {
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    // Check whether any goals are scheduled on a date
-
-    function hasScheduledGoals(date) {
-        const dayIndex = getDayIndex(date);
-
-        return goals.some(goal =>
-            goal.days.includes(dayIndex)
-        );
-    }
-
-    // Find the previous date that has scheduled goals
-
-    function previousScheduledDate(date) {
-        const previous = new Date(date);
-
-        do {
-            previous.setDate(previous.getDate() - 1);
-        } while (!hasScheduledGoals(previous));
-
-        return previous;
-    }
-
-    // CURRENT STREAK
-
-    let current = 0;
-    let checkDate = new Date(today);
-
-    // If today is incomplete or has no scheduled goals,
-    // preserve the previous scheduled-day streak.
-
-    if (
-        !hasScheduledGoals(checkDate) ||
-        !isDayComplete(dateKey(checkDate))
-    ) {
-        checkDate = previousScheduledDate(checkDate);
-    }
-
-    while (
-        hasScheduledGoals(checkDate) &&
-        isDayComplete(dateKey(checkDate))
-    ) {
-        current++;
-
-        checkDate = previousScheduledDate(checkDate);
-    }
-
-    // LONGEST STREAK
-
-    const storedDates = Object.keys(completedTasks)
-        .map(key => key.slice(0, 10))
-        .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date))
-        .sort();
-
-    let longest = 0;
-    let streak = 0;
-
-    if (storedDates.length > 0) {
-
-        const firstDate = new Date(storedDates[0] + "T00:00:00");
-        const endDate = new Date(today);
-
-        let date = new Date(firstDate);
-
-        while (date <= endDate) {
-
-            if (hasScheduledGoals(date)) {
-
-                if (isDayComplete(dateKey(date))) {
-                    streak++;
-                } else {
-                    streak = 0;
-                }
-
-                longest = Math.max(longest, streak);
-            }
-
-            date.setDate(date.getDate() + 1);
         }
     }
 
