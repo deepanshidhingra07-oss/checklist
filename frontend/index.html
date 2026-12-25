@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHECKMATE | Weekly Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header class="header">
+            <div>
+                <h1>CHECKLIST<span>.</span></h1>
+                <p>Your goals. Your consistency. Your progress.</p>
+            </div>
+            <div class="header-controls">
+
+    <button id="themeToggle" class="theme-toggle">
+        🌙 Dark Mode
+    </button>
+
+    <div class="week-navigation">
+        <button id="prevWeek">←</button>
+        <span id="weekLabel">This Week</span>
+        <button id="nextWeek">→</button>
+    </div>
+
+</div>
+            </div>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Current Streak</p>
+                <h2 id="currentStreak">🔥 0 Days</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Longest Streak</p>
+                <h2 id="longestStreak">🏆 0 Days</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Weekly Completion</p>
+                <h2 id="weeklyProgress">0%</h2>
+            </div>
+
+        </section>
+<section class="journal-section">
+    <div class="journal-heading">
+        <h2>✨ Daily Journal</h2>
+        <p>One good thing that happened today.</p>
+    </div>
+
+    <div class="journal-date">
+        <input type="date" id="journalDate">
+    </div>
+
+    <textarea
+        id="journalEntry"
+        placeholder="Write one good thing that happened today..."
+        rows="5"
+    ></textarea>
+
+    <button id="saveJournalBtn" class="add-button">
+        Save Journal
+    </button>
+
+    <p id="journalStatus"></p>
+    <button id="historyBtn" class="add-button">
+    📖 View Journal History
+</button>
+
+<div id="journalHistory" style="display: none;"></div>
+</section>
+        <section class="tracker-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Weekly Tracker</h2>
+                    <p>One checkbox at a time.</p>
+                </div>
+
+                <button id="addGoalBtn" class="add-button">
+                    + Add Goal
+                </button>
+            </div>
+
+            <div class="table-container">
+
+                <table id="trackerTable">
+
+                    <thead>
+                        <tr id="tableHeader">
+                            <th class="date-column">DATE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Consistency beats perfection.</p>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
